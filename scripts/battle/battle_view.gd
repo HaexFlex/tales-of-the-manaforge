@@ -1923,14 +1923,6 @@ func _load_ui_tex(file_name: String) -> Texture2D:
 	return AssetsExtra.battle_tex(file_name)
 
 
-func _nearest_tex_rect(tex: Texture2D) -> TextureRect:
-	var rect := TextureRect.new()
-	rect.texture = tex
-	rect.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return rect
-
-
 static func _battle_ui_font() -> Font:
 	if _ui_font_cache == null:
 		var font := SystemFont.new()
@@ -1939,27 +1931,6 @@ static func _battle_ui_font() -> Font:
 		font.hinting = TextServer.HINTING_NONE
 		_ui_font_cache = font
 	return _ui_font_cache
-
-
-func _wood_label(label_name: String, text: String, rect: Rect2) -> Label:
-	var label := Label.new()
-	label.name = label_name
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.text = text
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.position = Vector2(floorf(rect.position.x), floorf(rect.position.y))
-	label.size = rect.size
-	_apply_wood_label_style(label)
-	return label
-
-
-func _apply_wood_label_style(label: Label) -> void:
-	label.add_theme_font_override("font", _battle_ui_font())
-	label.add_theme_font_size_override("font_size", 10)
-	label.add_theme_color_override("font_color", WOOD_TEXT)
-	label.add_theme_color_override("font_outline_color", WOOD_SHADOW)
-	label.add_theme_constant_override("outline_size", 2)
 
 
 func _plate_label(label_name: String, text: String, pos: Vector2, width: float, align: HorizontalAlignment, ink: Color) -> Label:
@@ -2536,24 +2507,8 @@ func _hp_line(hp: int, max_hp: int) -> String:
 	return _text("adv_plate_hp", "HP %d/%d" % [hp, max_hp], {"hp": hp, "max": max_hp})
 
 
-func _beast_hp_pct(hp: int, max_hp: int) -> String:
-	return "%d%%" % int(roundf(100.0 * float(hp) / float(maxi(1, max_hp))))
-
-
 func _weave_line(weave: int) -> String:
 	return _text("adv_plate_weave", "Weave %d" % weave, {"weave": weave})
-
-
-func _party_status_text(status: String) -> String:
-	if status == "ko":
-		return _text("adv_knocked_out", "Knocked out")
-	return ""
-
-
-func _beast_status_text(status: String) -> String:
-	if status == "calmed":
-		return _text("battle_foe_calmed_short", "Calmed")
-	return ""
 
 
 func _shield_text(shield: int) -> String:

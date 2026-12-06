@@ -59,9 +59,6 @@ const STAGE_TEXTURES: Dictionary = {
 	&"ancient": "res://assets/art/manatree/native/manatree_ancient.png",
 }
 const TINT_FOLDER_IDS: PackedStringArray = ["default", "blossom", "autumn"]
-const TINT_LUT_PATH: String = "res://assets/art/manatree/native/tints/canopy_tint_lut.json"
-
-
 func _auto(node_name: String) -> Variant:
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null or tree.root == null:

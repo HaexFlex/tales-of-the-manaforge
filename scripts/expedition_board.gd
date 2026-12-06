@@ -1076,14 +1076,6 @@ func _pick_row_for_new_member() -> String:
 	return "front" if front < 3 else "back"
 
 
-func _row_label_for(member: String) -> String:
-	var idx := _member_index(member)
-	if idx < 0:
-		return ContentStrings.get_text("board_row_front")
-	var row: String = str(_members[idx].get("row", "front"))
-	return ContentStrings.get_text("board_row_back") if row == "back" else ContentStrings.get_text("board_row_front")
-
-
 func _sync_depth_to_cap() -> void:
 	_start_depth = clampi(_start_depth, depth_range().x, depth_range().y)
 	_rooms = clampi(_rooms, 1, ROOM_MAX)

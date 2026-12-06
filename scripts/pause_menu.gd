@@ -1271,16 +1271,6 @@ func _rebuild_slot_rows(include_autosave: bool) -> void:
 			_add_slot_button("manual", slot)
 
 
-func _add_slot_header(node_name: String, text: String) -> void:
-	var header := Label.new()
-	header.name = node_name
-	header.text = text
-	GameTheme.style_ink_label(header, true)
-	header.custom_minimum_size = Vector2(0, 28)
-	header.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	slot_buttons.add_child(header)
-
-
 func _add_slot_button(kind: String, slot: int) -> void:
 	var btn := Button.new()
 	btn.name = "%s%d" % [kind.capitalize(), slot]

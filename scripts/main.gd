@@ -22,8 +22,6 @@ const ATLAS_GRASS: Array[Vector2i] = [
 const MANATREE_DECOR_RADIUS: float = 200.0
 
 const WISP_SCENE: PackedScene = preload("res://scenes/wisp.tscn")
-const RUNESTONE_SCENE: PackedScene = preload("res://scenes/runestone.tscn")
-const PORTAL_SCENE: PackedScene = preload("res://scenes/echo_portal.tscn")
 const BREWING_STAND_SCENE: PackedScene = preload("res://scenes/brewing_stand.tscn")
 var _wisp_nodes: Dictionary = {}  # wisp_id int → WispOrb
 var hub_map: Dictionary = {}
@@ -281,59 +279,6 @@ func _vec2_from(raw: Variant) -> Vector2:
 	return Vector2.ZERO
 
 
-func _apply_landmarks() -> void:
-	var marks: Dictionary = hub_map.get("landmarks", {}) as Dictionary
-	if manatree:
-		manatree.position = _vec2_from(marks.get("manatree", [1280, 1000]))
-	if keeper:
-		keeper.position = _vec2_from(marks.get("keeper", [1120, 1100]))
-	var harvest_tree: Node2D = get_node_or_null("World/HarvestTree") as Node2D
-	var harvest_stone: Node2D = get_node_or_null("World/HarvestStone") as Node2D
-	var harvest_berry: Node2D = get_node_or_null("World/HarvestBerry") as Node2D
-	if harvest_tree:
-		harvest_tree.position = _vec2_from(marks.get("harvest_tree", [840, 1140]))
-	if harvest_stone:
-		harvest_stone.position = _vec2_from(marks.get("harvest_stone", [1040, 1160]))
-	if harvest_berry:
-		harvest_berry.position = _vec2_from(marks.get("harvest_berry", [1540, 1140]))
-
-
-func _spawn_runestones() -> void:
-	## One placeholder stone per combat stat, beside the Manatree in the open glade.
-	var rows: Variant = hub_map.get("runestones", [])
-	if typeof(rows) != TYPE_ARRAY or world == null:
-		return
-	var root := Node2D.new()
-	root.name = "Runestones"
-	root.unique_name_in_owner = true
-	world.add_child(root)
-	for entry: Variant in rows:
-		if typeof(entry) != TYPE_DICTIONARY:
-			continue
-		var d: Dictionary = entry
-		var sid: String = str(d.get("stat", ""))
-		if sid == "":
-			continue
-		var stone: Runestone = RUNESTONE_SCENE.instantiate() as Runestone
-		if stone == null:
-			continue
-		stone.name = "Runestone_%s" % sid
-		stone.stat_id = StringName(sid)
-		stone.position = _vec2_from(d.get("pos", [0, 0]))
-		root.add_child(stone)
-
-
-func _spawn_echo_portal() -> void:
-	if world == null:
-		return
-	var marks: Dictionary = hub_map.get("landmarks", {}) as Dictionary
-	var portal: EchoPortal = PORTAL_SCENE.instantiate() as EchoPortal
-	if portal == null:
-		return
-	portal.name = "EchoPortal"
-	portal.unique_name_in_owner = true
-	portal.position = _vec2_from(marks.get("echo_portal", [1560, 820]))
-	world.add_child(portal)
 
 
 func _setup_camera(snap_to_tree: bool) -> void:

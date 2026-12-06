@@ -4,7 +4,6 @@ extends RefCounted
 ## Heart Salve leaving the pack, so a hard kill cannot refund it.
 ## Damage uses BATTLE_SCENE_DRAFT v4 §4 (`BattleResolver` + `BattleRng`).
 
-const ECHO_ID: String = "echo_keeper_01"
 const STAT_ORDER: Array[String] = [
 	"might", "arcana", "resilience", "ward", "vitality", "swiftness", "fate"
 ]

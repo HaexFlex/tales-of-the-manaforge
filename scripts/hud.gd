@@ -105,8 +105,6 @@ const CARE_COST_COL_W: float = 250.0
 const ANCIENT_TIMER_W: float = 300.0
 const CARE_TIMER_CYAN: Color = Color8(46, 150, 170)
 const CARE_GREEN: Color = Color8(52, 120, 44)
-const CARE_HEADER_H: float = 64.0
-const CARE_ACTION_BAND_H: float = 56.0
 ## Mockup ascension540_pc_16x9_r3: 912×472, 48 px rows on a 52 pitch in a bevelled list,
 ## Ascend 240×52 bottom-right; × in the title row with the shard chip to its left.
 const SHOP_SIZE: Vector2 = Vector2(912, 472)
@@ -122,9 +120,6 @@ const SHOP_BUY_W: float = 136.0
 const SHOP_SHARD_ICON: String = "res://assets_extra/shared/icon_manashards.png"
 const SHOP_LOCK_ICON: String = "res://assets_extra/shared/hud_equip_locked.png"
 const GOLD: Color = Color(0.82, 0.64, 0.28, 1.0)
-const ICON_FERTILIZER: Color = Color(0.42, 0.35, 0.14, 1.0)
-const ICON_ESSENCE: Color = Color(0.56, 0.35, 0.66, 1.0)
-const ICON_BACKPACK: Color = Color(0.48, 0.31, 0.18, 1.0)
 const ESSENCE_TINT: Color = Color(0.78, 0.62, 1.18, 1.0)
 const PLACEHOLDER_SWATCH: Color = Color(0.42, 0.40, 0.36, 1.0)
 const ICON_WOOD_TEX: String = "res://assets_extra/shared/icon_wood.png"
@@ -1682,7 +1677,6 @@ func _refresh_controls_hint() -> void:
 
 
 const PARTY_SLOT: float = 44.0
-const PARTY_OUTLINE: Color = Color(0.78, 0.92, 0.62, 1.0)
 
 var _party_bar: Control
 var _party_column: VBoxContainer
@@ -1843,13 +1837,6 @@ func _make_party_slot(slot_name: String, unit: String) -> Control:
 	portrait.size = Vector2(PARTY_SLOT - 8.0, PARTY_SLOT - 9.0)
 	host.add_child(portrait)
 	return host
-
-
-func _style_party_label(label: Label, size: int, color: Color) -> void:
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_outline_color", Color(0.05, 0.04, 0.03, 1.0))
-	label.add_theme_constant_override("outline_size", 4)
 
 
 func _set_party_outline(slot: Control, selected: bool) -> void:
@@ -2038,116 +2025,6 @@ func _clear_shared_activity() -> void:
 		_sel_job.visible = false
 	if _party_info:
 		_party_info.visible = false
-
-
-func _hide_party_info_for_sheet() -> void:
-	_clear_shared_activity()
-
-
-func _apply_selection_job() -> void:
-	if _sel_job == null:
-		return
-	if _party_info == null or not _party_info.visible:
-		_sel_job.visible = false
-		return
-	var station: String = _selection_job_station()
-	if station == "":
-		_sel_job.visible = false
-		_sel_job.text = ""
-		return
-	_sel_job.visible = true
-	_sel_job.text = ForgeJobs.job_line(station)
-
-
-func _selection_job_station() -> String:
-	if not has_node("/root/ForgeJobs"):
-		return ""
-	if GameState.keeper_selected:
-		var task: Dictionary = ForgeJobs.keeper_task()
-		if bool(task.get("working", false)) and str(task.get("kind", "")) == "forge":
-			var station: String = str(task.get("target", ""))
-			var keeper_state: Dictionary = ForgeJobs.job_state(station)
-			if not keeper_state.is_empty() and bool(keeper_state.get("working", false)):
-				return station
-	if str(GameState.selected_companion_id) != "" and GameState.companion_joined(str(GameState.selected_companion_id)):
-		var elaia_task: Dictionary = ForgeJobs.task_for(str(GameState.selected_companion_id))
-		if bool(elaia_task.get("working", false)) and str(elaia_task.get("kind", "")) == "forge":
-			var elaia_station: String = str(elaia_task.get("target", ""))
-			var elaia_state: Dictionary = ForgeJobs.job_state(elaia_station)
-			if not elaia_state.is_empty() and bool(elaia_state.get("working", false)):
-				return elaia_station
-	var ids: Array[int] = GameState.selected_wisp_list()
-	if ids.is_empty():
-		return ""
-	var shared: String = GameState.get_wisp_assignment(ids[0])
-	if not ForgeJobs.is_forge_station(shared):
-		return ""
-	for id: int in ids:
-		if GameState.get_wisp_assignment(id) != shared:
-			return ""
-	var state: Dictionary = ForgeJobs.job_state(shared)
-	if state.is_empty() or not bool(state.get("working", false)):
-		return ""
-	return shared
-
-
-func _group_task_text(ids: Array[int], with_keeper: bool) -> String:
-	var first: String = _wisp_task_text(ids[0])
-	var same: bool = true
-	for id: int in ids:
-		if _wisp_task_text(id) != first:
-			same = false
-			break
-	if with_keeper:
-		return "%s + %s" % [ContentStrings.get_text("hud_sel_keeper"), first if same else "Mixed"]
-	return first if same else "Mixed"
-
-
-func _keeper_task_text() -> String:
-	if not has_node("/root/ForgeJobs"):
-		return ContentStrings.get_text("hud_task_idle")
-	return _hero_task_text(ForgeJobs.keeper_task())
-
-
-func _hero_task_text(task: Dictionary) -> String:
-	if not bool(task.get("working", false)):
-		return ContentStrings.get_text("hud_task_idle")
-	var kind: String = str(task.get("kind", ""))
-	var target: String = str(task.get("target", ""))
-	if kind == "forge":
-		return "Tending %s" % ForgeJobs.station_display(target)
-	if kind == "harvest":
-		match target:
-			"wood":
-				return "Gathering Wood"
-			"stone":
-				return "Gathering Stone"
-			"food":
-				return "Gathering Food"
-			_:
-				return "Gathering"
-	if kind == "water":
-		return "Tending the Manatree"
-	return ContentStrings.get_text("hud_task_idle")
-
-
-func _wisp_task_text(wisp_id: int) -> String:
-	var assigned: String = GameState.get_wisp_assignment(wisp_id)
-	if assigned == "":
-		return ContentStrings.get_text("hud_task_idle")
-	match assigned:
-		"harvest_tree":
-			return "Gathering Wood"
-		"harvest_stone":
-			return "Gathering Stone"
-		"harvest_berry":
-			return "Gathering Food"
-		"manatree":
-			return "Tending the Manatree"
-		_:
-			if has_node("/root/ForgeJobs") and ForgeJobs.is_forge_station(assigned):
-				return "Tending %s" % ForgeJobs.station_display(assigned)
-			return GameState.assignment_target_display(assigned)
 
 
 func _refresh_selection_hint() -> void:
@@ -2830,15 +2707,6 @@ func _ensure_seed_tint_panel() -> void:
 		row.add_child(btn)
 
 
-func _show_seed_tint_picker() -> void:
-	_ensure_seed_tint_panel()
-	fruit_confirm_panel.visible = false
-	_seed_tint_panel.visible = true
-	_seed_tint_title.text = ContentStrings.get_text("seed_swap_title")
-	_seed_tint_body.text = ContentStrings.get_text("seed_swap_body")
-	_refresh_dim()
-
-
 func _on_seed_tint_picked(index: int) -> void:
 	GameState.pick_manatree_tint(index)
 	if _seed_tint_panel:
@@ -2910,16 +2778,6 @@ func _on_water() -> void:
 	_refresh_all()
 
 
-func _format_grow_needs_sentence(fert_need: int, ess_need: int) -> String:
-	## Content uses {count} twice; fill Fertilizer then Essence.
-	var raw: String = ContentStrings.get_text("tree_grow_needs_fertilizer")
-	var first: int = raw.find("{count}")
-	if first >= 0:
-		raw = raw.substr(0, first) + str(fert_need) + raw.substr(first + 7)
-	var second: int = raw.find("{count}")
-	if second >= 0:
-		raw = raw.substr(0, second) + str(ess_need) + raw.substr(second + 7)
-	return raw
 
 
 func _refresh_grow_cost_icons(info: Dictionary, is_ancient: bool) -> void:

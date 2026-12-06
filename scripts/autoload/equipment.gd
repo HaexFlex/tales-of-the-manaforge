@@ -298,10 +298,6 @@ func _normalize_actor(actor: String) -> String:
 	return "keeper"
 
 
-func _other_actor(actor: String) -> String:
-	return "keeper" if _normalize_actor(actor) == "elaia" else "elaia"
-
-
 func _gear_actor_ids() -> Array[String]:
 	var out: Array[String] = ["keeper", "elaia"]
 	for actor_id: String in CompanionRoster.ids():

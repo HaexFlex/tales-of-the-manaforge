@@ -277,16 +277,6 @@ func command_station(station: Node2D) -> void:
 	super.command_station(station)
 
 
-func _entry_point() -> Vector2:
-	if has_node("/root/ForgeJobs"):
-		if home_area == "forge":
-			return ForgeJobs.forge_arch_spawn()
-		return ForgeJobs.clearing_door_stand()
-	if home_area == "forge":
-		return Vector2(800, 1013)
-	return global_position
-
-
 func _resume_saved_task() -> void:
 	if not has_node("/root/ForgeJobs"):
 		_update_anim(Vector2.ZERO)
