@@ -674,16 +674,6 @@ func _clear_door_walk() -> void:
 	_door_stuck_frames = 0
 
 
-func _door_hero(actor: String) -> Node:
-	if get_tree() == null:
-		return null
-	if actor == "keeper":
-		return get_tree().get_first_node_in_group("keeper")
-	if has_node("/root/GameState"):
-		return GameState.find_companion_body(actor)
-	return get_tree().get_first_node_in_group(actor)
-
-
 func _tick_door_walk() -> void:
 	## Leftover walk state must not enter the Forge.
 	if _door_walk_actor != "":
@@ -1842,17 +1832,6 @@ func _toast_batch_done(info: Dictionary, count: int) -> void:
 	}))
 
 
-func _complete_job(station_id: String) -> bool:
-	if not _jobs.has(station_id):
-		return false
-	var job: Dictionary = _jobs[station_id]
-	var recipe: Dictionary = _recipe(str(job.get("recipe_id", "")))
-	_grant_output(recipe)
-	_play_completion(station_id, recipe)
-	_jobs.erase(station_id)
-	return false
-
-
 func _grant_output(recipe: Dictionary) -> void:
 	var output: String = str(recipe.get("output", ""))
 	if output == "":
@@ -1897,39 +1876,12 @@ func _play(cue: StringName) -> void:
 	GameAudio.play(cue)
 
 
-func _someone_working(station_id: String) -> bool:
-	if _keeper_working and _keeper_station == station_id:
-		return true
-	if _elaia_working and _elaia_station == station_id:
-		return true
-	if str(_companions.get(station_id, "")) != "":
-		return true
-	return _wisps_on(station_id) > 0
-
-
 func _wisps_on(station_id: String) -> int:
 	if not has_node("/root/GameState"):
 		return 0
 	return GameState.count_wisps_on_node(station_id)
 
 
-func _can_pay(recipe: Dictionary) -> bool:
-	var inputs: Dictionary = _inputs(recipe)
-	for key: Variant in inputs.keys():
-		var need: int = int(inputs[key])
-		if need <= 0:
-			continue
-		if _have(str(key)) < need:
-			return false
-	return true
-
-
-func _pay(recipe: Dictionary) -> void:
-	var inputs: Dictionary = _inputs(recipe)
-	for key: Variant in inputs.keys():
-		var need: int = int(inputs[key])
-		if need > 0:
-			_spend(str(key), need)
 
 
 func _have(item_id: String) -> int:
@@ -2066,20 +2018,6 @@ func _offline_wisp_grants(eff: float, result: Dictionary) -> void:
 		var amount: int = GameState.apply_offline_wisp_harvest(eff, rid)
 		_note_offline_gain(result, "wisps", String(rid), amount)
 		result["wisp_count"] = int(result.get("wisp_count", 0)) + 1
-
-
-func _count_after_advance(eff: float) -> int:
-	var before: Dictionary = {}
-	for mat: String in _forge_materials():
-		before[mat] = Backpack.get_count(mat) if has_node("/root/Backpack") else 0
-	var gear_before: int = _gear_count()
-	advance_seconds(eff)
-	var gained: int = 0
-	for mat: String in _forge_materials():
-		var now: int = Backpack.get_count(mat) if has_node("/root/Backpack") else 0
-		gained += maxi(0, now - int(before.get(mat, 0)))
-	gained += maxi(0, _gear_count() - gear_before)
-	return gained
 
 
 func _gear_count() -> int:

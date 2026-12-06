@@ -674,26 +674,6 @@ func _ensure_batch_panel() -> BatchPanel:
 	return panel
 
 
-func _ensure_repeat_toggle(station_id: String) -> void:
-	var existing: Button = recipe_panel.get_node_or_null("RepeatToggle") as Button
-	var show_toggle: bool = ForgeJobs.station_supports_repeat(station_id)
-	if not show_toggle:
-		if existing:
-			existing.visible = false
-		return
-	if existing == null:
-		existing = Button.new()
-		existing.name = "RepeatToggle"
-		existing.position = Vector2(240, 8)
-		existing.size = Vector2(120, 28)
-		existing.pressed.connect(_on_repeat_toggled)
-		recipe_panel.add_child(existing)
-	existing.visible = true
-	var on: bool = ForgeJobs.station_repeat_enabled(station_id)
-	existing.text = ContentStrings.get_text("forge_repeat_on" if on else "forge_repeat_off")
-	existing.set_meta("station_id", station_id)
-
-
 func _on_repeat_toggled() -> void:
 	if recipe_panel == null:
 		return
@@ -741,40 +721,6 @@ func _hide_recipes() -> void:
 	_relayout_hud()
 	if hud and hud.has_method("maybe_show_elaia_footsteps"):
 		hud.call("maybe_show_elaia_footsteps")
-
-
-func _ensure_station_meter() -> void:
-	if recipe_panel == null or _job_label != null:
-		return
-	_job_label = Label.new()
-	_job_label.name = "JobProgress"
-	_job_label.position = Vector2(12, 36)
-	_job_label.size = Vector2(348, 20)
-	GameTheme.style_ink_label(_job_label)
-	_job_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	recipe_panel.add_child(_job_label)
-	_job_border = ColorRect.new()
-	_job_border.name = "JobBorder"
-	_job_border.position = Vector2(11, 57)
-	_job_border.size = Vector2(350, 10)
-	_job_border.color = Color(0.82, 0.64, 0.28, 1)
-	_job_border.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	recipe_panel.add_child(_job_border)
-	_job_track = ColorRect.new()
-	_job_track.name = "JobTrack"
-	_job_track.position = Vector2(12, 58)
-	_job_track.size = Vector2(348, 8)
-	_job_track.color = Color(0.08, 0.06, 0.04, 1)
-	_job_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	recipe_panel.add_child(_job_track)
-	_job_fill = ColorRect.new()
-	_job_fill.name = "JobFill"
-	_job_fill.position = Vector2(12, 58)
-	_job_fill.size = Vector2(0, 8)
-	_job_fill.color = Color(0.55, 0.78, 0.34, 1)
-	_job_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	recipe_panel.add_child(_job_fill)
-	_layout_station_panel()
 
 
 func _refresh_station_job() -> void:

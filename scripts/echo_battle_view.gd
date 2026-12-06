@@ -176,20 +176,6 @@ func _raise_names() -> void:
 		EchoTheme.style_title(echo_name, false)
 
 
-func _lighten_panels() -> void:
-	var panels: Dictionary = {
-		"SpeechBg": Color(0.16, 0.24, 0.20, 0.50),
-		"LogBg": Color(0.16, 0.22, 0.18, 0.50),
-		"CommandBand": Color(0.14, 0.22, 0.18, 0.52),
-		"KeeperPortraitFrame": Color(0.10, 0.16, 0.14, 0.48),
-		"EchoPortraitFrame": Color(0.10, 0.16, 0.14, 0.48),
-	}
-	for node_name: String in panels.keys():
-		var rect: ColorRect = get_node_or_null(node_name) as ColorRect
-		if rect:
-			rect.color = panels[node_name]
-
-
 func _apply_540_layout() -> void:
 	_apply_chamber_plate()
 	var ox: float = EchoTheme.shift()

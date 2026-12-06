@@ -19,11 +19,8 @@ const CELL_PATHS: PackedStringArray = [
 const CHARACTER: int = 0
 const HELP: int = 1
 const ASCENSION: int = 2
-const KEEP_TOOLS: int = 3
 const WOODEN_BASKET: int = 4
 const WATERING_CAN: int = 5
-## Cell 6 is the old sword art. Flintblade resolves through art_name instead.
-const STONE_SWORD: int = 6
 const WEAPON_ROD: int = 7
 const EQUIP_EMPTY: int = 8
 const EQUIP_LOCKED: int = 9

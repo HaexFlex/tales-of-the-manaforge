@@ -1299,15 +1299,6 @@ func _refresh_stats() -> void:
 		line.text = text
 
 
-func _wood_style() -> StyleBoxFlat:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = WOOD
-	sb.border_color = GOLD
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(2)
-	return sb
-
-
 func _paint_button(btn: Button, bg: Color) -> void:
 	var normal := StyleBoxFlat.new()
 	normal.bg_color = bg
