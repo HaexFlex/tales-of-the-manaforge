@@ -1,0 +1,18 @@
+{
+	"kind": "manual",
+	"slot": 6,
+	"timestamp": 1760000000.0,
+	"save_id": 600001,
+	"state": {
+		"wood": 12,
+		"stone": 8,
+		"food": 4,
+		"essence": 2,
+		"stage_id": "sapling",
+		"lifetime_waters": 1
+	},
+	"save_version": 1,
+	"_audit_meta": {
+		"synthetic": true
+	}
+}
