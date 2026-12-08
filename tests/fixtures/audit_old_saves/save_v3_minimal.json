@@ -1,0 +1,22 @@
+{
+	"kind": "manual",
+	"slot": 6,
+	"timestamp": 1760000000.0,
+	"save_id": 600003,
+	"state": {
+		"wood": 20,
+		"stone": 20,
+		"food": 0,
+		"manashards": 0,
+		"essence": 0,
+		"stage_id": "sapling",
+		"ascensions": 0,
+		"welcome_shown": false,
+		"growth": 0,
+		"lifetime_offered": 0
+	},
+	"save_version": 3,
+	"_audit_meta": {
+		"synthetic": true
+	}
+}

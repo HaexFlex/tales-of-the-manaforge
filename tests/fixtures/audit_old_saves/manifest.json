@@ -1,0 +1,70 @@
+{
+	"0": {
+		"file": "save_v0_minimal.json",
+		"source": "synthetic"
+	},
+	"1": {
+		"file": "save_v1_minimal.json",
+		"source": "synthetic"
+	},
+	"2": {
+		"file": "save_v2_minimal.json",
+		"source": "synthetic"
+	},
+	"3": {
+		"file": "save_v3_minimal.json",
+		"source": "synthetic"
+	},
+	"4": {
+		"file": "save_v4_minimal.json",
+		"source": "synthetic"
+	},
+	"5": {
+		"file": "save_v5_minimal.json",
+		"source": "synthetic"
+	},
+	"6": {
+		"file": "save_v6_minimal.json",
+		"source": "synthetic"
+	},
+	"7": {
+		"file": "save_v7_legacy_equipment.json",
+		"source": "synthetic"
+	},
+	"8": {
+		"file": "save_v8_batch.json",
+		"source": "synthetic"
+	},
+	"9": {
+		"file": "save_v9_batch.json",
+		"source": "synthetic"
+	},
+	"10": {
+		"file": "save_v10_batch.json",
+		"source": "real"
+	},
+	"11": {
+		"file": "save_v11_main.json",
+		"source": "real"
+	},
+	"12": {
+		"file": "save_v12_echo2.json",
+		"source": "synthetic"
+	},
+	"13": {
+		"file": "save_v13_echo2.json",
+		"source": "real"
+	},
+	"14": {
+		"file": "save_v14_veteran.json",
+		"source": "synthetic"
+	},
+	"15": {
+		"file": "save_v15_veteran.json",
+		"source": "real"
+	},
+	"16": {
+		"file": "save_v16_veteran.json",
+		"source": "synthetic"
+	}
+}
