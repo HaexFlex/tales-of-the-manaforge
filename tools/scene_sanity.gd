@@ -3286,17 +3286,6 @@ func _hotkey_badge_dim(btn: Button) -> bool:
 	return cap.modulate.r < 0.7 and plate.modulate.r < 0.7 and cap.modulate.g < 0.75
 
 
-func _control_covers(window: Control, target: Control) -> bool:
-	if window == null or target == null:
-		return false
-	var outer := Rect2(window.position, window.size)
-	var inner := Rect2(target.position, target.size)
-	return outer.position.x <= inner.position.x + 0.5 \
-		and outer.position.y <= inner.position.y + 0.5 \
-		and outer.end.x + 0.5 >= inner.end.x \
-		and outer.end.y + 0.5 >= inner.end.y
-
-
 func _check(ok: bool, label: String) -> int:
 	if ok:
 		return 0
