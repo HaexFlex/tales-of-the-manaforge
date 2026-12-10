@@ -608,10 +608,6 @@ const VEIN_TEX: String = "res://assets/art/fx/fx_vein_mote_strip.png"
 const DOOR_HALF_W: float = 32.0
 ## Below this line the door corridor is open. Collision never continues south of the sill.
 const DOOR_CLEAR_Y: float = -48.0
-var _door_latched: bool = false
-## Spawn can sit inside the feet trigger. Latch that overlap and do not enter
-## until they have been seen clear of it, or the new scene bounces straight back.
-var _door_seen_clear: bool = false
 
 
 func _physics_process(_delta: float) -> void:

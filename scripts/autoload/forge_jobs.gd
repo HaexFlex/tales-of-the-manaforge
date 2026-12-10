@@ -11,7 +11,6 @@ const STATION_IDS: PackedStringArray = ["crucible", "mill", "press", "anvil", "r
 const WORKBENCH_ID: String = "workbench"
 const BATCH_CAP: int = 999
 const RESOURCE_IDS: PackedStringArray = ["wood", "stone", "food", "manashards", "essence"]
-const MAX_COMPLETIONS: int = 10000
 
 var _tuning: Dictionary = {}
 var _copy: Dictionary = {}
@@ -1832,23 +1831,6 @@ func _toast_batch_done(info: Dictionary, count: int) -> void:
 	}))
 
 
-func _grant_output(recipe: Dictionary) -> void:
-	var output: String = str(recipe.get("output", ""))
-	if output == "":
-		return
-	if bool(recipe.get("output_gear", false)):
-		var granted: bool = false
-		if has_node("/root/Equipment"):
-			granted = Equipment.add_gear(output, 1)
-		if granted and str(recipe.get("category", "")) == "relic" and has_node("/root/GameState"):
-			GameState.note_first_relic_crafted()
-		return
-	if has_node("/root/Backpack"):
-		Backpack.add_item(output, 1)
-	if not _silent and has_node("/root/GameState"):
-		GameState.status_message.emit(copy_text("job_done", {"item": output.capitalize().replace("_", " ")}))
-
-
 func _play_completion(station_id: String, _recipe: Dictionary) -> void:
 	if _silent:
 		return
@@ -1942,15 +1924,6 @@ func _station_def(station_id: String) -> Dictionary:
 	return found if typeof(found) == TYPE_DICTIONARY else {}
 
 
-func _forge_materials() -> PackedStringArray:
-	var raw: Variant = _tuning.get("forge_materials", [])
-	var out: PackedStringArray = PackedStringArray()
-	if typeof(raw) == TYPE_ARRAY:
-		for entry: Variant in raw:
-			out.append(str(entry))
-	return out
-
-
 func _keeper_task_kind() -> String:
 	return str(_keeper_task.get("kind", "none"))
 
@@ -2018,18 +1991,6 @@ func _offline_wisp_grants(eff: float, result: Dictionary) -> void:
 		var amount: int = GameState.apply_offline_wisp_harvest(eff, rid)
 		_note_offline_gain(result, "wisps", String(rid), amount)
 		result["wisp_count"] = int(result.get("wisp_count", 0)) + 1
-
-
-func _gear_count() -> int:
-	if not has_node("/root/Equipment"):
-		return 0
-	var n: int = 0
-	for recipe_key: Variant in _recipes().keys():
-		var recipe: Dictionary = _recipe(str(recipe_key))
-		if not bool(recipe.get("output_gear", false)):
-			continue
-		n += Equipment.gear_count_anywhere(str(recipe.get("output", "")))
-	return n
 
 
 func _queue_offline_toast(result: Dictionary) -> void:
