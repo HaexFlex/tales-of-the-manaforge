@@ -4374,58 +4374,6 @@ func _on_bench_recipe_selected(recipe_id: String) -> void:
 	_refresh_bench_detail()
 
 
-func _on_craft(recipe_id: String) -> void:
-	if Equipment.has_recipe(recipe_id):
-		_on_craft_gear(recipe_id)
-		return
-	var result: String = Backpack.try_craft(recipe_id)
-	var out_id: String = str(Backpack.get_recipe_def(recipe_id).get("output_id", recipe_id))
-	var item_name: String = Backpack.item_display_name(out_id)
-	if result == "ok":
-		GameAudio.play_ui_confirm()
-		if out_id == "fertilizer":
-			_show_toast(ContentStrings.get_text("fertilizer_craft_ok"))
-		else:
-			_show_toast(ContentStrings.get_text("handcraft_ok", {"item": item_name}))
-		_rebuild_backpack()
-		_rebuild_bench()
-		_refresh_resources()
-		SaveService.save_game()
-		return
-	GameAudio.play_tree_deny()
-	if result == "unique":
-		_show_toast(ContentStrings.get_text("handcraft_owned_unique"))
-	else:
-		_show_toast(ContentStrings.get_text("handcraft_cant_afford", {
-			"costs": "  ".join(Backpack.recipe_ingredient_lines(recipe_id)),
-		}))
-	_rebuild_backpack()
-	_rebuild_bench()
-
-
-func _on_craft_gear(recipe_id: String) -> void:
-	var result: String = Equipment.try_craft(recipe_id)
-	var out_id: String = str(Equipment.get_recipe_def(recipe_id).get("output_id", recipe_id))
-	var item_name: String = Equipment.item_display_name(out_id)
-	if result == "ok":
-		GameAudio.play_ui_confirm()
-		_show_toast(ContentStrings.get_text("weapon_craft_ok", {"item": item_name}))
-		_rebuild_backpack()
-		_rebuild_bench()
-		_refresh_resources()
-		SaveService.save_game()
-		return
-	GameAudio.play_tree_deny()
-	if result == "unique":
-		_show_toast(ContentStrings.get_text("handcraft_owned_unique"))
-	else:
-		_show_toast(ContentStrings.get_text("handcraft_cant_afford", {
-			"costs": "  ".join(Equipment.recipe_ingredient_lines(recipe_id)),
-		}))
-	_rebuild_backpack()
-	_rebuild_bench()
-
-
 func _refresh_ascension_copy() -> void:
 	if prestige_title == null:
 		return
